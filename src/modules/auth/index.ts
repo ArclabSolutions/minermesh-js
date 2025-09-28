@@ -1,5 +1,9 @@
-import { HttpClient } from "./http";
-import type { ApiResponse, AuthSignInParams, AuthVerifyParams } from "./types";
+import { HttpClient } from "../../core/http";
+import {
+  ApiResponse,
+  AuthSignInParams,
+  AuthVerifyParams,
+} from "../../core/types";
 
 export class AuthAPI {
   private http: HttpClient;

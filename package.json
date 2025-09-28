@@ -10,10 +10,12 @@
   "module": "dist/index.mjs",
   "type": "module",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "dev": "npm tsx src/test.ts"
   },
   "packageManager": "pnpm@10.10.0",
   "devDependencies": {
+    "@types/node": "^24.5.2",
     "typescript": "^5.9.2"
   }
 }

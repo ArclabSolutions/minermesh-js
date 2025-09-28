@@ -1,7 +1,7 @@
-import { AuthAPI } from "./auth";
+import { AuthAPI } from "../modules/auth";
+import { OrgsAPI } from "../modules/orgs";
 import { HttpClient } from "./http";
-import { OrgsAPI } from "./orgs";
-import type { MinerMeshOptions } from "./types";
+import { MinerMeshOptions } from "./types";
 
 export class MinerMeshClient {
   auth: AuthAPI;

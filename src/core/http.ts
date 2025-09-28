@@ -1,4 +1,4 @@
-import type { ApiResponse } from "./types";
+import { ApiResponse } from "./types";
 
 export class HttpClient {
   private baseUrl: string;
