@@ -1,0 +1,19 @@
+{
+  "name": "minermesh-js",
+  "version": "0.1.0",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "packageManager": "pnpm@10.10.0",
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}
