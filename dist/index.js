@@ -1,5 +1,5 @@
-import { MinerMeshClient } from "./client";
+import { MinerMeshClient } from "./core/client";
 export function createClient(options) {
     return new MinerMeshClient(options);
 }
-export * from "./types";
+export * from "./core/types";

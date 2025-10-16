@@ -10,12 +10,16 @@
   "module": "dist/index.mjs",
   "type": "module",
   "scripts": {
-    "build": "tsc",
-    "dev": "npm tsx src/test.ts"
+    "clean": "rimraf dist",
+    "format": "prettier --write \"{src,test}/**/*.ts\"",
+    "build": "pnpm clean && pnpm format && tsc",
+    "dev": "npx tsx src/test.ts"
   },
   "packageManager": "pnpm@10.10.0",
   "devDependencies": {
     "@types/node": "^24.5.2",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
     "typescript": "^5.9.2"
   }
 }

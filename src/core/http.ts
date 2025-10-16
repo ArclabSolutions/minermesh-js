@@ -29,11 +29,11 @@ export class HttpClient {
       },
     });
 
-    const json = await res.json().catch(() => ({}));
+    const json: ApiResponse<T> = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      return { error: json.error || res.statusText };
+      return json;
     }
-    return { data: json };
+    return json;
   }
 }

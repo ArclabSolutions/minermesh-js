@@ -9,7 +9,7 @@ export class OrgsAPI {
   }
 
   create(
-    params: OrgCreateParams
+    params: OrgCreateParams,
   ): Promise<ApiResponse<{ id: string; name: string }>> {
     return this.http.request("/orgs", {
       method: "POST",

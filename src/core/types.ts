@@ -16,7 +16,17 @@ export type OrgCreateParams = {
   name: string;
 };
 
-export type ApiResponse<T> = {
-  data?: T;
-  error?: string;
-};
+export type ApiResponse<T> =
+  | {
+      was_success: true;
+      error: null;
+      data: T;
+    }
+  | {
+      was_success: false;
+      error: {
+        status_code: 400;
+        error_message: "Invalid request";
+      };
+      data: null;
+    };

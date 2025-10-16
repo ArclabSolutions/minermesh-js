@@ -1,5 +1,5 @@
-import { HttpClient } from "./http";
-import type { ApiResponse, OrgCreateParams } from "./types";
+import { HttpClient } from "../../core/http";
+import { ApiResponse, OrgCreateParams } from "../../core/types";
 export declare class OrgsAPI {
     private http;
     constructor(http: HttpClient);
