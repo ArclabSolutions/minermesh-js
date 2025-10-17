@@ -1,39 +1,81 @@
 import { ApiResponse } from "./types";
 
+/**
+ * A wrapper around the fetch API to handle common tasks for the MinerMesh API.
+ * It returns a discriminated union (ApiResponse) instead of throwing errors.
+ */
 export class HttpClient {
-  private baseUrl: string;
-  private headers: Record<string, string> = {};
-  private cookies: string = "";
+  private baseURL: string;
+  private token: string | null = null;
 
-  constructor(baseUrl: string, apiKey?: string) {
-    this.baseUrl = baseUrl;
-    if (apiKey) {
-      this.headers["Authorization"] = `Bearer ${apiKey}`;
+  constructor(baseURL: string, token?: string) {
+    this.baseURL = baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL;
+    if (token) {
+      this.setToken(token);
     }
-    this.headers["Content-Type"] = "application/json";
   }
 
-  setAuth(token: string) {
-    this.headers["Authorization"] = `Bearer ${token}`;
+  public setToken(token: string | null) {
+    this.token = token;
   }
 
-  async request<T>(
+  private async request<T>(
+    method: "GET" | "POST" | "PATCH" | "DELETE",
     path: string,
-    options: RequestInit = {}
+    body?: unknown
   ): Promise<ApiResponse<T>> {
-    const res = await fetch(`${this.baseUrl}${path}`, {
-      ...options,
-      headers: {
-        ...this.headers,
-        ...options.headers,
-      },
-    });
+    const url = `${this.baseURL}${path}`;
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    };
 
-    const json: ApiResponse<T> = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      return json;
+    if (this.token) {
+      headers["Authorization"] = `Bearer ${this.token}`;
     }
-    return json;
+
+    const options: RequestInit = {
+      method,
+      headers,
+    };
+
+    if (body) {
+      options.body = JSON.stringify(body);
+    }
+
+    try {
+      const response = await fetch(url, options);
+      // The API returns a JSON body for both success and error cases,
+      // which perfectly matches our ApiResponse union.
+      const data = await response.json();
+      return data;
+    } catch (e) {
+      // This catches network errors, DNS failures, CORS issues, etc.
+      const message =
+        e instanceof Error ? e.message : "An unknown network error occurred.";
+      return {
+        success: false,
+        error: {
+          status_code: 0, // Using 0 for non-HTTP errors
+          message,
+        },
+      };
+    }
+  }
+
+  public get<T>(path: string): Promise<ApiResponse<T>> {
+    return this.request<T>("GET", path);
+  }
+
+  public post<T>(path: string, body: unknown): Promise<ApiResponse<T>> {
+    return this.request<T>("POST", path, body);
+  }
+
+  public patch<T>(path: string, body: unknown): Promise<ApiResponse<T>> {
+    return this.request<T>("PATCH", path, body);
+  }
+
+  public delete<T>(path: string, body?: unknown): Promise<ApiResponse<T>> {
+    return this.request<T>("DELETE", path, body);
   }
 }
