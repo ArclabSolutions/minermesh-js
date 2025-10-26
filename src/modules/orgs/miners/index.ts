@@ -21,10 +21,10 @@ export class MinersModule {
    * @param minerId - The UUID of the miner.
    */
   getLatestScan(
-    minerId: string
+    minerId: string,
   ): Promise<T.ApiResponse<T.GetLatestMinerScanResponse>> {
     return this.http.get<T.GetLatestMinerScanResponse>(
-      `/api/v1/miners/${minerId}/latest-scan`
+      `/api/v1/miners/${minerId}/latest-scan`,
     );
   }
 
@@ -35,11 +35,11 @@ export class MinersModule {
    */
   getHashrateHistory(
     minerId: string,
-    duration?: number
+    duration?: number,
   ): Promise<T.ApiResponse<T.GetMinerHashrateResponse>> {
     const params = duration ? `?duration=${duration}` : "";
     return this.http.get<T.GetMinerHashrateResponse>(
-      `/api/v1/miners/${minerId}/hashrate${params}`
+      `/api/v1/miners/${minerId}/hashrate${params}`,
     );
   }
 }

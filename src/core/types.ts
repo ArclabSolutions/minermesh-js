@@ -311,6 +311,10 @@ export type ListRolePermissionsResponse = { permissions: Permission[] };
 
 // --- User ---
 export type GetMyPermissionsResponse = { permissions: string[] };
+export type GetUserPayload = { user_id: string | null };
+export type GetUserResponse = {
+  user: User;
+};
 
 // --- Company ---
 export type CreateCompanyPayload = { name: string; description?: string };

@@ -1,10 +1,10 @@
 import { HttpClient } from "@/core/http";
 
 export class TokensModule {
-  private http: HttpClient;
+  // private http: HttpClient;
 
   constructor(http: HttpClient) {
-    this.http = http;
+    // this.http = http;
   }
 
   //   login(payload: T.LoginPayload): Promise<T.ApiResponse<T.LoginResponse>> {

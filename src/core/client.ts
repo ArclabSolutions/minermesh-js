@@ -1,35 +1,54 @@
+// src/core/client.ts
+
 import { AuthModule } from "@/modules/auth";
 import { OrgsModule } from "@/modules/orgs";
 import { HttpClient } from "./http";
-import { ApiClientOptions } from "./types";
+import type { ApiClientOptions, TokenStorage } from "./types";
 
 export class MinerMeshClient {
   private http: HttpClient;
+  private storage?: TokenStorage;
 
   public auth: AuthModule;
   public orgs: OrgsModule;
+  // ... other modules
 
   constructor(options: ApiClientOptions) {
-    this.http = new HttpClient(options.baseURL, options.token);
+    this.storage = options.storage;
+
+    const initialToken = options.token ?? this.storage?.get() ?? null;
+
+    this.http = new HttpClient(
+      options.baseURL,
+      initialToken,
+      options.credentials
+    );
 
     // Initialize modules
-    this.auth = new AuthModule(this.http);
+    this.auth = new AuthModule(this.http, this.setAuthToken.bind(this));
     this.orgs = new OrgsModule(this.http);
   }
 
   /**
-   * Sets or updates the authentication token for all subsequent requests.
-   * Useful after logging in to store the session token.
-   * @param token - The JWT, PAT, or API key.
+   * Gets the authentication token currently in the http client.
    */
-  public setAuthToken(token: string) {
-    this.http.setToken(token);
+  public getAuthToken() {
+    return this.http.getToken();
   }
 
   /**
-   * Clears the authentication token.
+   * Sets or updates the authentication token and saves it to storage.
+   */
+  public setAuthToken(token: string) {
+    this.http.setToken(token);
+    this.storage?.set(token);
+  }
+
+  /**
+   * Clears the authentication token and removes it from storage.
    */
   public clearAuthToken() {
     this.http.setToken(null);
+    this.storage?.clear();
   }
 }

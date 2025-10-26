@@ -13,7 +13,7 @@ export class NodesModule {
   }
 
   register(
-    payload: T.RegisterNodePayload
+    payload: T.RegisterNodePayload,
   ): Promise<T.ApiResponse<T.RegisterNodeResponse>> {
     return this.http.post("/api/v1/nodes", payload);
   }
@@ -27,13 +27,13 @@ export class NodesModule {
   }
 
   findUnregistered(
-    nodeId: string
+    nodeId: string,
   ): Promise<T.ApiResponse<T.FindUnregisteredApiKeyResponse>> {
     return this.http.get(`/api/v1/nodes/${nodeId}/unregistered-miners`);
   }
 
   regenerateApiKey(
-    nodeId: string
+    nodeId: string,
   ): Promise<T.ApiResponse<T.RegenerateApiKeyResponse>> {
     return this.http.post(`/api/v1/nodes/${nodeId}/regenerate-api-key`, {});
   }

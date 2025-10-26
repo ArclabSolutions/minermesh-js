@@ -1,7 +1,7 @@
 // src/index.ts
 
 import { MinerMeshClient } from "./core/client";
-import { ApiClientOptions } from "./core/types";
+import type { ApiClientOptions } from "./core/types";
 
 // Export the main client
 export { MinerMeshClient } from "./core/client";

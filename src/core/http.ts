@@ -1,4 +1,4 @@
-import { ApiResponse } from "./types";
+import type { ApiResponse } from "./types";
 
 /**
  * A wrapper around the fetch API to handle common tasks for the MinerMesh API.
@@ -7,12 +7,22 @@ import { ApiResponse } from "./types";
 export class HttpClient {
   private baseURL: string;
   private token: string | null = null;
+  private credentials?: "include" | "omit" | "same-origin";
 
-  constructor(baseURL: string, token?: string) {
+  constructor(
+    baseURL: string,
+    token: string | null,
+    credentials?: "include" | "omit" | "same-origin"
+  ) {
     this.baseURL = baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL;
+    this.credentials = credentials;
     if (token) {
       this.setToken(token);
     }
+  }
+
+  public getToken() {
+    return this.token;
   }
 
   public setToken(token: string | null) {
@@ -25,11 +35,15 @@ export class HttpClient {
     body?: unknown
   ): Promise<ApiResponse<T>> {
     const url = `${this.baseURL}${path}`;
-    const headers: HeadersInit = {
+    const headers = {
       "Content-Type": "application/json",
       Accept: "application/json",
+      Authorization: "",
     };
 
+    // Only add the Authorization header if a token is present.
+    // If using httpOnly cookies, this.token will be null
+    // and the browser will handle auth automatically.
     if (this.token) {
       headers["Authorization"] = `Bearer ${this.token}`;
     }
@@ -37,6 +51,7 @@ export class HttpClient {
     const options: RequestInit = {
       method,
       headers,
+      credentials: this.credentials ?? "omit", // Pass credentials option to fetch
     };
 
     if (body) {
@@ -45,12 +60,10 @@ export class HttpClient {
 
     try {
       const response = await fetch(url, options);
-      // The API returns a JSON body for both success and error cases,
-      // which perfectly matches our ApiResponse union.
       const data = await response.json();
-      return data;
+      return data as ApiResponse<T>;
     } catch (e) {
-      // This catches network errors, DNS failures, CORS issues, etc.
+      // ... (error handling remains the same)
       const message =
         e instanceof Error ? e.message : "An unknown network error occurred.";
       return {

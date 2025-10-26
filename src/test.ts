@@ -1,4 +1,4 @@
-import { createClient, LoginPayload } from "./index";
+import { createClient } from "./index";
 
 // 1. Initialize the client
 const mm = createClient({
@@ -6,12 +6,10 @@ const mm = createClient({
 });
 
 console.log("Attempting to log in...");
-const loginPayload: LoginPayload = {
-  email: "lucas@example.com",
-  password: "password123",
-};
 
-const authResponse = await mm.auth.login(loginPayload);
+const authResponse = await mm.auth.sendMagicLink({
+  email: "muezz7055@gmail.com",
+});
 
 if (!authResponse.success) {
   console.error(
@@ -20,10 +18,10 @@ if (!authResponse.success) {
   process.exit(1);
 }
 
-mm.setAuthToken(authResponse.data.access_token);
-console.log(
-  `Logged in as ${authResponse.data.user.username} with access toke -> ${authResponse.data.access_token}`
-);
+// mm.setAuthToken(authResponse.data.access_token);
+// console.log(
+//   `Logged in as ${authResponse.data.user.username} with access toke -> ${authResponse.data.access_token}`
+// );
 
 // console.log("Creating node...");
 // const nodesResponse = await mm.orgs.nodes.register({
@@ -47,9 +45,9 @@ console.log(
 // );
 // console.log(findRes);
 
-const findUnregisteresRes = await mm.orgs.nodes.findUnregistered(
-  "48a93984-23c1-44cb-838e-3082bd19793a"
-);
-console.log(findUnregisteresRes);
+// const findUnregisteresRes = await mm.orgs.nodes.findUnregistered(
+//   "48a93984-23c1-44cb-838e-3082bd19793a"
+// );
+// console.log(findUnregisteresRes);
 
 process.exit(1);

@@ -1,15 +1,18 @@
 import { HttpClient } from "@/core/http";
 import * as T from "@/core/types";
+import { UsersModule } from "@/modules/auth/iam/users";
 import { MinersModule } from "./miners";
 import { NodesModule } from "./nodes";
 
 export class OrgsModule {
   private http: HttpClient;
+  public users: UsersModule;
   public nodes: NodesModule;
   public miners: MinersModule;
 
   constructor(http: HttpClient) {
     this.http = http;
+    this.users = new UsersModule(this.http);
     this.nodes = new NodesModule(this.http);
     this.miners = new MinersModule(this.http);
   }

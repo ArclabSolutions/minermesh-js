@@ -1,5 +1,5 @@
 import { HttpClient } from "@/core/http";
-
+import * as T from "@/core/types";
 export class UsersModule {
   private http: HttpClient;
 
@@ -7,7 +7,7 @@ export class UsersModule {
     this.http = http;
   }
 
-  //   login(payload: T.LoginPayload): Promise<T.ApiResponse<T.LoginResponse>> {
-  //     return this.http.post("/auth/login", payload);
-  //   }
+  get(payload: T.GetUserPayload): Promise<T.ApiResponse<T.GetUserResponse>> {
+    return this.http.get(`/users/${payload.user_id ?? ""}`);
+  }
 }
